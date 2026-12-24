@@ -162,8 +162,7 @@ def main():
                 continue
         except (OSError, Skip):
             continue
-        if size >= 50 * 2**20:
-            print(f"{'would delete' if dry else 'delete'} {path} ({size / 2**20:.0f} MiB, idle {(time.time() - mtime) / 3600:.0f}h)")
+        print(f"{'would delete' if dry else 'delete'} {path} ({size / 2**20:.0f} MiB, idle {(time.time() - mtime) / 3600:.0f}h)")
         if not dry:
             if os.path.isdir(path) and not os.path.islink(path):
                 shutil.rmtree(path, ignore_errors=True)
